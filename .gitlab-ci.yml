@@ -7,7 +7,7 @@ stages:
   - build
   - test
   - sonarqube-check
-  - sonarqube-vulnerability-reports
+  - sonarqube-vulnerability-reports  # Corrected stage name to match the available stage
 
 # Build job
 build:
@@ -38,7 +38,7 @@ sonarqube-check:
 
 # SonarQube vulnerability report job
 sonarqube-vulnerability-report:
-  stage: sonarqube-vulnerability-report
+  stage: sonarqube-vulnerability-reports  # Corrected to match the available stage
   image: curlimages/curl:latest  # Using a curl image as we need to run curl commands
   script:
     - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=squ_86208887447c65b8648119ab978345bf097d34d7&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
