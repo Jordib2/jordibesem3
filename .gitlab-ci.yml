@@ -9,7 +9,7 @@ stages:
   - sonarqube-check
   - sonarqube-vulnerability-reports  # Corrected stage name to match the available stage
 
-# Build job
+# Build jobd
 build:
   stage: build
   image: gradle:8.2.0-jdk17-jammy
