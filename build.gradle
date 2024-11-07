@@ -46,7 +46,7 @@ tasks.named('test') {
 // SonarQube configuration
 sonar {
 	properties {
-		property "sonar.projectKey", "squ_86208887447c65b8648119ab978345bf097d34d7"
+		property "sonar.projectKey", "sqp_83c2ca0127569c76c7d43c766cf61ecea4fc3e67"
 		property "sonar.projectName", "JordiSem3"
 		property "sonar.qualitygate.wait", true
 		property "sonar.java.binaries", "$buildDir/classes"  // Ensure this points to the compiled class files
