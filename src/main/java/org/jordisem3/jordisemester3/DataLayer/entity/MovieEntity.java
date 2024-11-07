@@ -31,4 +31,5 @@ public class MovieEntity {
     private String genre;
 
     private String imageUrl; // For storing image URLs
+    //push change
 }
