@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.3.3'
 	id 'io.spring.dependency-management' version '1.1.6'
+	id "org.sonarqube" version "5.1.0.4882"
 }
 
 group = 'org.JordiSem3'
@@ -20,17 +21,14 @@ repositories {
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa' // Spring Data JPA
-	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.flywaydb:flyway-core'
 	implementation 'org.flywaydb:flyway-mysql'
-	implementation 'mysql:mysql-connector-java:8.0.33' // Specify the version of MySQL Connector
+	implementation 'mysql:mysql-connector-java:8.0.33'
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.1.0'
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
-	compileOnly 'org.projectlombok:lombok:1.18.24' // Lombok for boilerplate code reduction
-	annotationProcessor 'org.projectlombok:lombok:1.18.24' // Lombok annotation processor
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -38,9 +36,18 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.10.2'
 	testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.10.2'
+	testImplementation 'com.h2database:h2:2.2.220'  // You can use a different version if needed
 }
-
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+// SonarQube configuration
+sonar {
+	properties {
+		property "sonar.projectKey", "squ_86208887447c65b8648119ab978345bf097d34d7"
+		property "sonar.projectName", "JordiSem3"
+		property "sonar.qualitygate.wait", true
+	}
 }
