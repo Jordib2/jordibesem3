@@ -36,7 +36,7 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.10.2'
 	testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.10.2'
-	testImplementation 'com.h2database:h2:2.2.220'  // You can use a different version if needed
+	testImplementation 'com.h2database:h2:2.2.220'
 }
 
 tasks.named('test') {
@@ -49,6 +49,6 @@ sonar {
 		property "sonar.projectKey", "squ_86208887447c65b8648119ab978345bf097d34d7"
 		property "sonar.projectName", "JordiSem3"
 		property "sonar.qualitygate.wait", true
-		property "sonar.java.binaries", "$buildDir/classes"
+		property "sonar.java.binaries", "$buildDir/classes"  // Ensure this points to the compiled class files
 	}
 }

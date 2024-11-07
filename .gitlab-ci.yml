@@ -14,21 +14,21 @@ build:
   stage: build
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew assemble  # Make sure this task compiles the classes
+    - ./gradlew assemble  # Ensure the classes are compiled during the build
 
 # Test job
 test:
   stage: test
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew test
+    - ./gradlew test  # Run tests after the build
 
 # SonarQube analysis job
 sonarqube-check:
   stage: sonarqube-check
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew sonarqube  # Ensure that the sonarqube task is run after the build
+    - ./gradlew sonarqube  # Trigger SonarQube analysis after the build and tests
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
