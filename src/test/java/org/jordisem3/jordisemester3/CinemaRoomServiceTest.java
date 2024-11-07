@@ -49,7 +49,7 @@ public class CinemaRoomServiceTest {
         MockitoAnnotations.openMocks(this);
     }
 
-    // Happy Flow for getAllCinemaRooms
+    // Happy Flow for getAllCinemaRoom
     @Test
     public void testGetAllCinemaRooms_HappyFlow() {
         // Arrange: Mock the repository to return a list of cinema rooms
