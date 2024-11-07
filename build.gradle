@@ -49,5 +49,6 @@ sonar {
 		property "sonar.projectKey", "squ_86208887447c65b8648119ab978345bf097d34d7"
 		property "sonar.projectName", "JordiSem3"
 		property "sonar.qualitygate.wait", true
+		property "sonar.java.binaries", "$buildDir/classes"
 	}
 }
