@@ -50,5 +50,7 @@ sonar {
 		property "sonar.projectName", "JordiSem3"
 		property "sonar.qualitygate.wait", true
 		property "sonar.java.binaries", "$buildDir/classes"  // Ensure this points to the compiled class files
+		property "sonar.host.url", "http://localhost:9000/"
+		property "sonar.login", "squ_86208887447c65b8648119ab978345bf097d34d7"
 	}
 }
