@@ -1,33 +1,34 @@
 variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
-
-stages:
-  - build
-  - test
-
-build:
-  stage: build
-  script:
-    - ./gradlew assemble
-
-test:
-  stage: test
-  script:
-    - ./gradlew test
-image: gradle:8.2.0-jdk17-jammy
-
-variables:
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
 
 stages:
+  - build
+  - test
   - sonarqube-check
   - sonarqube-vulnerability-report
 
+# Build job
+build:
+  stage: build
+  image: gradle:8.2.0-jdk17-jammy
+  script:
+    - ./gradlew assemble
+
+# Test job
+test:
+  stage: test
+  image: gradle:8.2.0-jdk17-jammy
+  script:
+    - ./gradlew test
+
+# SonarQube analysis job
 sonarqube-check:
   stage: sonarqube-check
-
-  script: gradle sonar
+  image: gradle:8.2.0-jdk17-jammy
+  script:
+    - ./gradlew sonarqube
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
@@ -35,8 +36,10 @@ sonarqube-check:
     - if: $CI_COMMIT_BRANCH == 'main'
     - if: $CI_COMMIT_BRANCH == 'develop'
 
+# SonarQube vulnerability report job
 sonarqube-vulnerability-report:
   stage: sonarqube-vulnerability-report
+  image: curlimages/curl:latest  # Using a curl image as we need to run curl commands
   script:
     - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=squ_86208887447c65b8648119ab978345bf097d34d7&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
   allow_failure: true
