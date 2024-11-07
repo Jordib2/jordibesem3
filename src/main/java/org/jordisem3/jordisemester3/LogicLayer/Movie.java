@@ -4,15 +4,29 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
 public class Movie {
+    @NotBlank(message = "ID is required")
     private String id;
+
+    @NotBlank(message = "Title is required")
     private String title;
+
     private String year;
+
+    @Temporal(TemporalType.DATE)
     private Date releaseDate;
+
+    @Positive(message = "Runtime must be positive")
     private int runtime;
+
     private String director;
     private String genre;
-    private String imageUrl;  // Add image URL field
+    private String imageUrl;
 
     // Constructor
     public Movie(String id, String title, String year, String releaseDateStr, String runtimeStr, String director, String genre, String imageUrl) {

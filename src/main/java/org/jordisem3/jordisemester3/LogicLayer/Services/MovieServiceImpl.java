@@ -1,5 +1,7 @@
 package org.jordisem3.jordisemester3.LogicLayer.Services;
 
+import org.jordisem3.jordisemester3.DataLayer.MovieRepository;
+import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
 import org.jordisem3.jordisemester3.DataLayer.repositories.MovieRepoImpl;
 import org.jordisem3.jordisemester3.LogicLayer.Interfaces.MovieService;
 import org.jordisem3.jordisemester3.LogicLayer.Movie;
@@ -9,52 +11,56 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class MovieServiceImpl implements MovieService {
-    @Autowired
-    private MovieRepoImpl movieRepo;
 
-    // Hardcoded movies
-    private List<Movie> hardCodedMovies = List.of(
-            new Movie("1", "Inception", "2010", "2010-07-16", "148", "Christopher Nolan", "Sci-Fi", ""),
-            new Movie("2", "The Matrix", "1999", "1999-03-31", "136", "Wachowskis", "Action", "")
-    );
     @Autowired
-    private MovieRepoImpl movieRepoImpl;
+    private MovieRepository movieRepository;
 
+    @Override
     public Movie getMovieById(String id) {
-        // Fetching movies from the repo or returning a hardcoded movie if not found.
-        return movieRepo.findAll().stream()
-                .filter(movie -> movie.getId().equals(id))
-                .findFirst()
-                .orElse(hardCodedMovies.stream()
-                        .filter(movie -> movie.getId().equals(id))
-                        .findFirst()
-                        .orElse(null));
+        return movieRepository.findById(id)
+                .map(entity -> new Movie(entity.getId(), entity.getTitle(), entity.getYear(),
+                        new SimpleDateFormat("yyyy-MM-dd").format(entity.getReleaseDate()),
+                        String.valueOf(entity.getRuntime()), entity.getDirector(),
+                        entity.getGenre(), entity.getImageUrl()))
+                .orElse(null);
     }
 
+    @Override
     public List<Movie> getMovies() {
-        List<Movie> allMovies = new ArrayList<>(movieRepo.findAll());
-        allMovies.addAll(hardCodedMovies); // Combine hardcoded and repo movies
-        return allMovies; // Return combined list
-    }
-
-    public List<Movie> getMoviesByGenre(String genre) {
-        List<Movie> movies = this.getMovies();
-        return movies.stream()
-                .filter(m -> m.getGenre().equalsIgnoreCase(genre))
+        return movieRepository.findAll().stream()
+                .map(entity -> new Movie(entity.getId(), entity.getTitle(), entity.getYear(),
+                        new SimpleDateFormat("yyyy-MM-dd").format(entity.getReleaseDate()),
+                        String.valueOf(entity.getRuntime()), entity.getDirector(),
+                        entity.getGenre(), entity.getImageUrl()))
                 .toList();
     }
 
-    public Movie addMovie(Movie movie) {
-        if (movie.getTitle() == null || movie.getTitle().isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Title is required");
-        }
+    @Override
+    public List<Movie> getMoviesByGenre(String genre) {
+        return this.getMovies().stream()
+                .filter(movie -> movie.getGenre().equalsIgnoreCase(genre))
+                .toList();
+    }
 
-        movieRepo.save(movie); // Save movie to repository
+    @Override
+    public Movie addMovie(Movie movie) {
+        MovieEntity entity = MovieEntity.builder()
+                .id(movie.getId())
+                .title(movie.getTitle())
+                .year(movie.getYear())
+                .releaseDate(movie.getReleaseDate())
+                .runtime(movie.getRuntime())
+                .director(movie.getDirector())
+                .genre(movie.getGenre())
+                .imageUrl(movie.getImageUrl())
+                .build();
+        movieRepository.save(entity);
         return movie;
     }
 }
