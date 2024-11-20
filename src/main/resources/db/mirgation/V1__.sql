@@ -19,9 +19,26 @@ CREATE TABLE movie
     CONSTRAINT pk_movie PRIMARY KEY (id)
 );
 CREATE TABLE cinema_room_movie (
+                                   id BIGINT AUTO_INCREMENT PRIMARY KEY,          -- Surrogate primary key
                                    cinema_room_id BIGINT NOT NULL,
-                                   movie_id BIGINT NOT NULL,
-                                   PRIMARY KEY (cinema_room_id, movie_id),
+                                   movie_id VARCHAR(255) NOT NULL,
+                                   assignment_date DATE NOT NULL,
+                                   begin_time TIME NOT NULL,
+                                   UNIQUE (cinema_room_id, movie_id, assignment_date, begin_time), -- Enforce uniqueness
                                    FOREIGN KEY (cinema_room_id) REFERENCES cinema_room(id),
                                    FOREIGN KEY (movie_id) REFERENCES movie(id)
+);
+CREATE TABLE users (
+                       id BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+                       username VARCHAR(255) NOT NULL UNIQUE,
+                       password VARCHAR(255) NOT NULL,
+                       active BOOLEAN NOT NULL,
+                       CONSTRAINT chk_user_active CHECK (active IN (0, 1))
+);
+
+CREATE TABLE user_roles (
+                            user_id BIGINT NOT NULL,
+                            role VARCHAR(255) NOT NULL,
+                            PRIMARY KEY (user_id, role),
+                            FOREIGN KEY (user_id) REFERENCES users(id)
 );

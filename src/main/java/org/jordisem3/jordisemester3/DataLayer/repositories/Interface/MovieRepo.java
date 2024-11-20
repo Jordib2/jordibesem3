@@ -1,10 +1,11 @@
 package org.jordisem3.jordisemester3.DataLayer.repositories.Interface;
 
-import org.jordisem3.jordisemester3.LogicLayer.Movie;
-
+import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
+import java.util.Optional;
 import java.util.List;
 
 public interface MovieRepo {
-    List<Movie> findAll();
-    Movie save(Movie movie);
+    Optional<MovieEntity> findById(String id);
+    List<MovieEntity> findAll();
+    MovieEntity save(MovieEntity movieEntity);
 }

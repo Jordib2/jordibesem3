@@ -17,7 +17,7 @@ import java.util.Set;
 public class CinemaRoomEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Primary Key
+    private Long id;
 
     @Column(name = "room_name", nullable = false)
     private String roomName;
@@ -25,11 +25,7 @@ public class CinemaRoomEntity {
     @Column(name = "seating_capacity", nullable = false)
     private int seatingCapacity;
 
-    @ManyToMany // This is the relationship with MovieEntity
-    @JoinTable(
-            name = "cinema_room_movie",
-            joinColumns = @JoinColumn(name = "cinema_room_id"),
-            inverseJoinColumns = @JoinColumn(name = "movie_id")
-    )
-    private Set<MovieEntity> movies = new HashSet<>(); // Initialize the Set to avoid NullPointerExceptions
+    // Define OneToMany relationship to assignments
+    @OneToMany(mappedBy = "cinemaRoom", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<CinemaRoomMovieAssignmentEntity> assignments = new HashSet<>();
 }

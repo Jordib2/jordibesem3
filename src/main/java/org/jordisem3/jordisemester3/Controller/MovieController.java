@@ -37,6 +37,7 @@ public class MovieController {
     }
     @PostMapping
     public ResponseEntity<Movie> addMovie(@Valid @RequestBody Movie movie) {
+        System.out.println("Received movie: " + movie);
         Movie addedMovie = movieService.addMovie(movie);
         return ResponseEntity.status(HttpStatus.CREATED).body(addedMovie);
     }

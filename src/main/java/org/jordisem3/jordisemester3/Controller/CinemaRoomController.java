@@ -1,5 +1,6 @@
 package org.jordisem3.jordisemester3.Controller;
 
+import org.jordisem3.jordisemester3.Dtos.AssignMovieRequest;
 import org.jordisem3.jordisemester3.LogicLayer.CinemaRoom;
 import org.jordisem3.jordisemester3.LogicLayer.Services.CinemaRoomService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 import org.springframework.http.ResponseEntity;
 
 @RestController
@@ -26,14 +28,20 @@ public class CinemaRoomController {
         CinemaRoom createdCinemaRoom = cinemaRoomService.addCinemaRoom(cinemaRoom);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdCinemaRoom);
     }
+
+
     @PostMapping("/{roomId}/assign-movie")
-    public ResponseEntity<String> assignMovieToRoom(@PathVariable Long roomId, @RequestBody Long movieId) {
-        // Call the service to assign the movie to the cinema room
-        boolean isAssigned = cinemaRoomService.assignMovieToRoom(Long.valueOf(String.valueOf(roomId)), movieId);
+    public ResponseEntity<String> assignMovieToRoom(@PathVariable String roomId, @RequestBody AssignMovieRequest request) {
+        boolean isAssigned = cinemaRoomService.assignMovieToRoom(roomId, request.getMovieId(), request.getDate(), request.getTime());
         if (isAssigned) {
             return ResponseEntity.ok("Movie assigned successfully.");
         } else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Failed to assign movie.");
         }
     }
+
 }
+
+
+
+

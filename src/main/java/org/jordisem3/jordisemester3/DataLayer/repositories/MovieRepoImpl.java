@@ -1,24 +1,33 @@
 package org.jordisem3.jordisemester3.DataLayer.repositories;
 
+
+import org.jordisem3.jordisemester3.DataLayer.MovieRepository;
+import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
 import org.jordisem3.jordisemester3.DataLayer.repositories.Interface.MovieRepo;
-import org.jordisem3.jordisemester3.LogicLayer.Movie;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
+import java.util.Optional;
 import java.util.List;
 
 @Repository
 public class MovieRepoImpl implements MovieRepo {
-    private List<Movie> movies = new ArrayList<>();
+
+    @Autowired
+    private MovieRepository movieRepository;
 
     @Override
-    public List<Movie> findAll() {
-        return movies;
+    public Optional<MovieEntity> findById(String id) {
+        return movieRepository.findById(id);
     }
 
     @Override
-    public Movie save(Movie movie) {
-        movies.add(movie);
-        return movie;
+    public List<MovieEntity> findAll() {
+        return movieRepository.findAll();
+    }
+
+    @Override
+    public MovieEntity save(MovieEntity movieEntity) {
+        return movieRepository.save(movieEntity);
     }
 }
