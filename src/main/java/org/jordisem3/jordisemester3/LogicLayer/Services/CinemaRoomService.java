@@ -34,7 +34,7 @@ public class CinemaRoomService {
 
     public List<CinemaRoom> getAllCinemaRooms() {
         return cinemaRoomRepo.findAll().stream()
-                .map(entity -> new CinemaRoom(entity.getRoomName(), entity.getSeatingCapacity()))
+                .map(entity -> new CinemaRoom(entity.getId(), entity.getRoomName(), entity.getSeatingCapacity()))
                 .collect(Collectors.toList());
     }
 
@@ -51,7 +51,9 @@ public class CinemaRoomService {
                 .seatingCapacity(cinemaRoom.getSeatingCapacity())
                 .build();
         CinemaRoomEntity savedEntity = cinemaRoomRepo.save(entity);
-        return new CinemaRoom(savedEntity.getRoomName(), savedEntity.getSeatingCapacity());
+
+        // Include the ID in the new CinemaRoom instance
+        return new CinemaRoom(savedEntity.getId(), savedEntity.getRoomName(), savedEntity.getSeatingCapacity());
     }
 
 
@@ -90,5 +92,6 @@ public class CinemaRoomService {
 
         return true; // Return true if assignment was successful
     }
+
 
 }

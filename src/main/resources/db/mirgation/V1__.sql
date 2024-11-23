@@ -42,3 +42,16 @@ CREATE TABLE user_roles (
                             PRIMARY KEY (user_id, role),
                             FOREIGN KEY (user_id) REFERENCES users(id)
 );
+CREATE TABLE tickets (
+                         id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                         user_id BIGINT NOT NULL,
+                         cinema_room_movie_id BIGINT NOT NULL,
+                         seat_number VARCHAR(10) NOT NULL,
+                         purchase_time DATETIME NOT NULL,
+                         price DECIMAL(10, 2) NOT NULL,
+                         FOREIGN KEY (user_id) REFERENCES users(id),
+                         FOREIGN KEY (cinema_room_movie_id) REFERENCES cinema_room_movie(id)
+);
+ALTER TABLE tickets
+    ADD COLUMN movie_id VARCHAR(255) NOT NULL,
+    ADD CONSTRAINT fk_movie FOREIGN KEY (movie_id) REFERENCES movie(id);
