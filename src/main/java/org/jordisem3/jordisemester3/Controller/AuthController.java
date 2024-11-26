@@ -5,7 +5,7 @@ import org.jordisem3.jordisemester3.Dtos.LoginRequest;
 import org.jordisem3.jordisemester3.Configuration.Security.JwtUtil;
 import org.jordisem3.jordisemester3.Dtos.LoginResponse;
 import org.jordisem3.jordisemester3.Dtos.RegisterRequest;
-import org.jordisem3.jordisemester3.LogicLayer.Services.UserService;
+import org.jordisem3.jordisemester3.LogicLayer.Services.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     @Autowired
-    private UserService userService;
+    private UserServiceImpl userService;
 
     @Autowired
     private JwtUtil jwtUtil;

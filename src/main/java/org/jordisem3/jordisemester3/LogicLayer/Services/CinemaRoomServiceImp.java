@@ -2,7 +2,6 @@
 
 package org.jordisem3.jordisemester3.LogicLayer.Services;
 
-import jakarta.transaction.Transactional;
 import org.jordisem3.jordisemester3.DataLayer.CinemaRoomMovieAssignmentRepository;
 import org.jordisem3.jordisemester3.DataLayer.entity.CinemaRoomMovieAssignmentEntity;
 import org.jordisem3.jordisemester3.DataLayer.repositories.Interface.CinemaRoomRepo;
@@ -10,6 +9,7 @@ import org.jordisem3.jordisemester3.DataLayer.repositories.Interface.MovieRepo;
 import org.jordisem3.jordisemester3.DataLayer.entity.CinemaRoomEntity;
 import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
 import org.jordisem3.jordisemester3.LogicLayer.CinemaRoom;
+import org.jordisem3.jordisemester3.LogicLayer.Interfaces.CinemaRoomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -17,15 +17,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class CinemaRoomService {
+public class CinemaRoomServiceImp implements CinemaRoomService {
 
     @Autowired
-    private CinemaRoomRepo cinemaRoomRepo;
+    private CinemaRoomRepo cinemaRoomRepo ;
 
     @Autowired
     private MovieRepo movieRepo;
@@ -57,7 +56,7 @@ public class CinemaRoomService {
     }
 
 
-    public CinemaRoomService(CinemaRoomRepo cinemaRoomRepo, MovieRepo movieRepo, CinemaRoomMovieAssignmentRepository cinemaRoomMovieAssignmentRepo) {
+    public CinemaRoomServiceImp(CinemaRoomRepo cinemaRoomRepo, MovieRepo movieRepo, CinemaRoomMovieAssignmentRepository cinemaRoomMovieAssignmentRepo) {
         this.cinemaRoomRepo = cinemaRoomRepo;
         this.movieRepo = movieRepo;
         this.cinemaRoomMovieAssignmentRepo = cinemaRoomMovieAssignmentRepo;

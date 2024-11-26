@@ -2,7 +2,7 @@ package org.jordisem3.jordisemester3.Controller;
 
 import org.jordisem3.jordisemester3.Dtos.AssignMovieRequest;
 import org.jordisem3.jordisemester3.LogicLayer.CinemaRoom;
-import org.jordisem3.jordisemester3.LogicLayer.Services.CinemaRoomService;
+import org.jordisem3.jordisemester3.LogicLayer.Services.CinemaRoomServiceImp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +16,7 @@ import org.springframework.http.ResponseEntity;
 public class CinemaRoomController {
 
     @Autowired
-    private CinemaRoomService cinemaRoomService;
+    private CinemaRoomServiceImp cinemaRoomService;
 
     @GetMapping
     public List<CinemaRoom> getAllCinemaRooms() {

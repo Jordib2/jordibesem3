@@ -47,6 +47,9 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public Movie addMovie(Movie movie) {
+        if (movie == null) {
+            throw new IllegalArgumentException("Movie cannot be null");
+        }
         MovieEntity entity = MovieEntity.builder()
                 .id(movie.getId())
                 .title(movie.getTitle())

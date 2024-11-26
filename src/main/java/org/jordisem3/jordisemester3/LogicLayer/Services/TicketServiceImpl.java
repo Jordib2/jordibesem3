@@ -20,6 +20,21 @@ public class TicketServiceImpl implements TicketService {
     @Override
     public TicketDto bookTicket(String userId, Long cinemaRoomMovieId, String movieId, String seatNumber, double price) {
         // Validate input and ensure seat isn't double-booked (implement check in repository)
+        if (userId == null || userId.isEmpty()) {
+            throw new IllegalArgumentException("User ID cannot be null or empty");
+        }
+        if (cinemaRoomMovieId == null) {
+            throw new IllegalArgumentException("Cinema Room Movie ID cannot be null");
+        }
+        if (movieId == null || movieId.isEmpty()) {
+            throw new IllegalArgumentException("Movie ID cannot be null or empty");
+        }
+        if (seatNumber == null || seatNumber.isEmpty()) {
+            throw new IllegalArgumentException("Seat number cannot be null or empty");
+        }
+        if (price <= 0) {
+            throw new IllegalArgumentException("Price must be greater than zero");
+        }
         if (ticketRepository.existsByCinemaRoomMovieIdAndSeatNumber(cinemaRoomMovieId, seatNumber)) {
             throw new RuntimeException("Seat already booked!");
         }

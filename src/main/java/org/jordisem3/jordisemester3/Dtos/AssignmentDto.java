@@ -1,6 +1,5 @@
 package org.jordisem3.jordisemester3.Dtos;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.time.LocalDate;

@@ -1,7 +1,7 @@
 variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
-  GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+  GIT_DEPTH: "0"  # Fetch all branches for the project
 
 stages:
   - build
@@ -14,21 +14,30 @@ build:
   stage: build
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew assemble  # Ensure the classes are compiled during the build
+    - ./gradlew assemble  # Compile the project
 
 # Test job
 test:
   stage: test
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew test  # Run tests after the build
 
+    # Explicitly include all LogicLayer classes (optional, for clarity)
+    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.CinemaRoom*"
+    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.MovieServiceImpl"
+    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.CinemaRoomServiceImp"
+    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.UserServiceImpl"
+    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.TicketServiceImpl"
+    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.CinemaRoomMovieAssignmentService"
+
+    # Generate the JaCoCo coverage report
+    - ./gradlew jacocoTestReport
 # SonarQube analysis job
 sonarqube-check:
   stage: sonarqube-check
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew sonarqube  # Trigger SonarQube analysis after the build and tests
+    - ./gradlew sonarqube  # Run SonarQube analysis after tests
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'

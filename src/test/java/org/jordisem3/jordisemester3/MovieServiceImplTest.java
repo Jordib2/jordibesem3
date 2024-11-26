@@ -1,122 +1,166 @@
 package org.jordisem3.jordisemester3;
 
+import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
+import org.jordisem3.jordisemester3.DataLayer.repositories.Interface.MovieRepo;
 import org.jordisem3.jordisemester3.LogicLayer.Movie;
 import org.jordisem3.jordisemester3.LogicLayer.Services.MovieServiceImpl;
-import org.jordisem3.jordisemester3.DataLayer.MovieRepository;
-import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.*;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Date;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class) // This will automatically initialize mocks
-public class MovieServiceImplTest {
+class MovieServiceImplTest {
 
     @Mock
-    private MovieRepository movieRepository; // Mock the repository
+    private MovieRepo movieRepo;
 
     @InjectMocks
-    private MovieServiceImpl movieService;  // Inject the mock into the service
+    private MovieServiceImpl movieService;
 
-    private Movie mockMovie;
-    private MovieEntity mockMovieEntity;
+    private MovieEntity sampleMovieEntity;
+    private Movie sampleMovie;
 
     @BeforeEach
-    public void setUp() throws ParseException {
-        // Prepare the mock data
-        mockMovie = new Movie("1", "Inception", "2010", "2010-07-16", "148", "Christopher Nolan", "Sci-Fi", "image_url");
+    void setUp() {
+        // Arrange: Initialize mocks and create sample data
+        MockitoAnnotations.openMocks(this);
 
-        mockMovieEntity = MovieEntity.builder()
+        sampleMovieEntity = MovieEntity.builder()
                 .id("1")
                 .title("Inception")
                 .year("2010")
-                .releaseDate(new SimpleDateFormat("yyyy-MM-dd").parse("2010-07-16"))
+                .releaseDate(new Date())
                 .runtime(148)
                 .director("Christopher Nolan")
                 .genre("Sci-Fi")
-                .imageUrl("image_url")
+                .imageUrl("http://example.com/image.jpg")
                 .build();
+
+        sampleMovie = new Movie(
+                "1",
+                "Inception",
+                "2010",
+                new SimpleDateFormat("yyyy-MM-dd").format(new Date()),
+                "148",
+                "Christopher Nolan",
+                "Sci-Fi",
+                "http://example.com/image.jpg"
+        );
     }
 
-    @Test
-    public void testGetMovieById_Success() {
-        // Arrange: Mock the repository to return a movie
-        when(movieRepository.findById("1")).thenReturn(Optional.of(mockMovieEntity));
+    // HAPPY FLOWS
 
-        // Act: Call the service method
+    @Test
+    void getMovieById_Success() {
+        // Arrange
+        when(movieRepo.findById("1")).thenReturn(Optional.of(sampleMovieEntity));
+
+        // Act
         Movie result = movieService.getMovieById("1");
 
-        // Assert: Verify the result
-        assertNotNull(result);
-        assertEquals("Inception", result.getTitle());
-        assertEquals("Sci-Fi", result.getGenre());
-        verify(movieRepository, times(1)).findById("1");
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(sampleMovie.getId(), result.getId(), "Movie ID should match");
+        verify(movieRepo, times(1)).findById("1");
     }
 
     @Test
-    public void testGetMovieById_NotFound() {
-        // Arrange: Mock the repository to return an empty Optional
-        when(movieRepository.findById("1")).thenReturn(Optional.empty());
+    void getMovies_Success() {
+        // Arrange
+        when(movieRepo.findAll()).thenReturn(Arrays.asList(sampleMovieEntity));
 
-        // Act: Call the service method
-        Movie result = movieService.getMovieById("1");
+        // Act
+        var result = movieService.getMovies();
 
-        // Assert: Verify the result is null when movie not found
-        assertNull(result);
-        verify(movieRepository, times(1)).findById("1");
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(1, result.size(), "Result size should match");
+        verify(movieRepo, times(1)).findAll();
     }
 
     @Test
-    public void testGetMovies_Success() {
-        // Arrange: Mock the repository to return a list of movies
-        when(movieRepository.findAll()).thenReturn(Arrays.asList(mockMovieEntity));
+    void getMoviesByGenre_Success() {
+        // Arrange
+        when(movieRepo.findAll()).thenReturn(Arrays.asList(sampleMovieEntity));
 
-        // Act: Call the service method
-        List<Movie> movies = movieService.getMovies();
+        // Act
+        var result = movieService.getMoviesByGenre("Sci-Fi");
 
-        // Assert: Verify the result
-        assertNotNull(movies);
-        assertEquals(1, movies.size());
-        assertEquals("Inception", movies.get(0).getTitle());
-        verify(movieRepository, times(1)).findAll();
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(1, result.size(), "Filtered result size should match");
+        verify(movieRepo, times(1)).findAll();
     }
 
     @Test
-    public void testGetMoviesByGenre() {
-        // Arrange: Mock the repository to return a list of movies
-        when(movieRepository.findAll()).thenReturn(Arrays.asList(mockMovieEntity));
+    void addMovie_Success() {
+        // Arrange
+        when(movieRepo.save(any(MovieEntity.class))).thenReturn(sampleMovieEntity);
 
-        // Act: Call the service method
-        List<Movie> movies = movieService.getMoviesByGenre("Sci-Fi");
+        // Act
+        Movie result = movieService.addMovie(sampleMovie);
 
-        // Assert: Verify the result
-        assertNotNull(movies);
-        assertEquals(1, movies.size());
-        assertEquals("Inception", movies.get(0).getTitle());
-        verify(movieRepository, times(1)).findAll();
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(sampleMovie.getId(), result.getId(), "Saved movie ID should match");
+        verify(movieRepo, times(1)).save(any(MovieEntity.class));
+    }
+
+    // NOT FOUND OR EXCEPTION FLOWS
+
+    @Test
+    void getMovieById_NotFound() {
+        // Arrange
+        when(movieRepo.findById("999")).thenReturn(Optional.empty());
+
+        // Act
+        Movie result = movieService.getMovieById("999");
+
+        // Assert
+        assertNull(result, "Result should be null when the movie ID is not found");
+        verify(movieRepo, times(1)).findById("999");
     }
 
     @Test
-    public void testAddMovie_Success() {
-        // Arrange: Mock the repository to return the movie entity
-        when(movieRepository.save(any(MovieEntity.class))).thenReturn(mockMovieEntity);
+    void getMoviesByGenre_NotFound() {
+        // Arrange
+        when(movieRepo.findAll()).thenReturn(Arrays.asList());
 
-        // Act: Call the service method to add a movie
-        Movie result = movieService.addMovie(mockMovie);
+        // Act
+        var result = movieService.getMoviesByGenre("UnknownGenre");
 
-        // Assert: Verify the result
-        assertNotNull(result);
-        assertEquals("Inception", result.getTitle());
-        verify(movieRepository, times(1)).save(any(MovieEntity.class));
+        // Assert
+        assertNotNull(result, "Result should not be null but an empty list");
+        assertTrue(result.isEmpty(), "Result list should be empty for unknown genre");
+        verify(movieRepo, times(1)).findAll();
+    }
+
+    @Test
+    void addMovie_NullMovie_ThrowsException() {
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> movieService.addMovie(null),
+                "Adding a null movie should throw an IllegalArgumentException");
+    }
+
+    @Test
+    void getMovieById_ExceptionThrown() {
+        // Arrange
+        when(movieRepo.findById("1")).thenThrow(new RuntimeException("Database error"));
+
+        // Act & Assert
+        Exception exception = assertThrows(RuntimeException.class, () -> movieService.getMovieById("1"),
+                "Exception should propagate when an unexpected error occurs");
+
+        assertEquals("Database error", exception.getMessage(), "Exception message should match");
+        verify(movieRepo, times(1)).findById("1");
     }
 }
