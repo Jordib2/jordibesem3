@@ -10,7 +10,7 @@ public class MovieDTO {
     public  Date Runtime;
     public String director;
     public String genre;
-    public String runtime;
+    public String runtimes;
 
     public MovieDTO() {}
 }
