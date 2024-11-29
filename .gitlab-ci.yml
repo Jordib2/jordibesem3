@@ -48,7 +48,7 @@ sonarqube-check:
   stage: sonarqube-check
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew sonarqube  # Run SonarQube analysis after tests
+    - ./gradlew clean build sonarqube  # Run SonarQube analysis after tests
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
