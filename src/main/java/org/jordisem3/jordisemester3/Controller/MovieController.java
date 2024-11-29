@@ -3,6 +3,7 @@ package org.jordisem3.jordisemester3.Controller;
 import org.jordisem3.jordisemester3.LogicLayer.Interfaces.MovieService;
 import org.jordisem3.jordisemester3.LogicLayer.Movie;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,7 +24,8 @@ public class MovieController {
 
     @GetMapping("/{id}")
     public Movie getMovieById(@PathVariable String id) {
-        return  movieService.getMovieById(id);
+        System.out.println("Received movie ID: " + id);  // Log the movie ID received from the client
+        return movieService.getMovieById(id);
     }
 
     @GetMapping
@@ -41,4 +43,17 @@ public class MovieController {
         Movie addedMovie = movieService.addMovie(movie);
         return ResponseEntity.status(HttpStatus.CREATED).body(addedMovie);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteMovie(@PathVariable String id) {
+        try {
+            System.out.println("Deleting movie with ID: " + id); // Log the movie ID
+            movieService.deleteMovie(id);
+            return ResponseEntity.noContent().build();
+        } catch (Exception e) {
+            System.err.println("Error deleting movie: " + e.getMessage()); // Log any exception
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
 }

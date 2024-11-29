@@ -8,4 +8,5 @@ public interface MovieRepo {
     Optional<MovieEntity> findById(String id);
     List<MovieEntity> findAll();
     MovieEntity save(MovieEntity movieEntity);
+    void delete(MovieEntity movieEntity);
 }

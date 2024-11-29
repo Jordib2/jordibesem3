@@ -3,9 +3,11 @@ package org.jordisem3.jordisemester3.Configuration.Security;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
+import java.util.List;
 
 @Component
 public class JwtUtil {
@@ -17,7 +19,7 @@ public class JwtUtil {
         return Jwts.builder()
                 .setSubject(username)
                 .claim("studentId", studentId)
-                .claim("roles", roles)
+                .claim("roles", List.of(roles))
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
                 .signWith(SignatureAlgorithm.HS256, SECRET_KEY)
@@ -38,5 +40,10 @@ public class JwtUtil {
 
     private boolean isTokenExpired(String token) {
         return extractClaims(token).getExpiration().before(new Date());
+    }
+
+    public List<SimpleGrantedAuthority> extractRoles(Claims claims) {
+        List<String> roles = (List<String>) claims.get("roles");
+        return roles.stream().map(role -> new SimpleGrantedAuthority("ROLE_" + role)).toList();
     }
 }

@@ -10,6 +10,7 @@ import org.jordisem3.jordisemester3.Dtos.AssignMovieRequest;
 import org.jordisem3.jordisemester3.Dtos.CreateCinemaRoomRequest;
 import org.jordisem3.jordisemester3.LogicLayer.Services.CinemaRoomMovieAssignmentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -109,5 +110,27 @@ public class CinemaRoomMovieAssignmentController {
         CinemaRoomEntity savedCinemaRoom = cinemaRoomRepository.save(cinemaRoom);
 
         return ResponseEntity.ok("Cinema room created with ID: " + savedCinemaRoom.getId());
+    }
+    /**
+     * Endpoint to delete an assignment by ID.
+     * @param id The ID of the assignment to delete.
+     * @return ResponseEntity indicating success or failure.
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteAssignment(@PathVariable Long id) {
+        try {
+            if (cinemaRoomMovieAssignmentRepository.existsById(id)) {
+                cinemaRoomMovieAssignmentRepository.deleteById(id);
+                return ResponseEntity.ok("Assignment deleted successfully.");
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body("Assignment not found.");
+            }
+        } catch (Exception e) {
+            // Log the error for debugging
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error deleting assignment: " + e.getMessage());
+        }
     }
 }

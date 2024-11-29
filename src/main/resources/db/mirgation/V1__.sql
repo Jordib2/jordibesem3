@@ -55,3 +55,10 @@ CREATE TABLE tickets (
 ALTER TABLE tickets
     ADD COLUMN movie_id VARCHAR(255) NOT NULL,
     ADD CONSTRAINT fk_movie FOREIGN KEY (movie_id) REFERENCES movie(id);
+
+CREATE TABLE messages (
+                          id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                          text VARCHAR(255) NOT NULL,
+                          from_user VARCHAR(255) NOT NULL,
+                          to_user VARCHAR(255) DEFAULT NULL
+);

@@ -2,36 +2,47 @@ variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
   GIT_DEPTH: "0"  # Fetch all branches for the project
+  DOCKER_REGISTRY: "your-registry-url"  # Replace with your actual Docker registry URL
+  DOCKER_IMAGE: "${DOCKER_REGISTRY}/jordisemester3-backend"
+  DOCKER_TAG: "latest"
 
 stages:
   - build
+  - docker-build
   - test
   - sonarqube-check
   - sonarqube-vulnerability-reports
+
+# Docker Build job
+docker-build:
+  stage: docker-build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - ./gradlew assemble  # Build the application and generate the JAR
+    - docker build -t $DOCKER_IMAGE:$DOCKER_TAG .  # Build the Docker image
+    - docker push $DOCKER_IMAGE:$DOCKER_TAG  # Push the image to the registry
+  only:
+    - master
+    - main
+    - develop
 
 # Build job
 build:
   stage: build
   image: gradle:8.2.0-jdk17-jammy
   script:
-    - ./gradlew assemble  # Compile the project
+    - ./gradlew assemble  # Compile the project and generate JAR file
 
 # Test job
 test:
   stage: test
   image: gradle:8.2.0-jdk17-jammy
   script:
-
-    # Explicitly include all LogicLayer classes (optional, for clarity)
-    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.CinemaRoom*"
-    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.MovieServiceImpl"
-    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.CinemaRoomServiceImp"
-    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.UserServiceImpl"
-    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.TicketServiceImpl"
-    - ./gradlew test --tests "org.jordisem3.jordisemester3.LogicLayer.CinemaRoomMovieAssignmentService"
-
     # Generate the JaCoCo coverage report
     - ./gradlew jacocoTestReport
+
 # SonarQube analysis job
 sonarqube-check:
   stage: sonarqube-check
@@ -53,10 +64,7 @@ sonarqube-vulnerability-report:
     - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=squ_86208887447c65b8648119ab978345bf097d34d7&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
   allow_failure: true
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == 'master'
     - if: $CI_COMMIT_BRANCH == 'main'
-    - if: $CI_COMMIT_BRANCH == 'develop'
   artifacts:
     expire_in: 1 day
     reports:

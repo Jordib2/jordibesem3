@@ -12,4 +12,6 @@ public interface MovieService {
     List<Movie> getMoviesByGenre(String genre);
 
     Movie addMovie(Movie movie);
+
+    void deleteMovie(String id);
 }

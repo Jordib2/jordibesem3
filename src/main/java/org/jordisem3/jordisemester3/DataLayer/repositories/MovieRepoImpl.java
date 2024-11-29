@@ -30,4 +30,8 @@ public class MovieRepoImpl implements MovieRepo {
     public MovieEntity save(MovieEntity movieEntity) {
         return movieRepository.save(movieEntity);
     }
+    @Override
+    public void delete(MovieEntity movieEntity) {
+        movieRepository.delete(movieEntity);
+    }
 }
