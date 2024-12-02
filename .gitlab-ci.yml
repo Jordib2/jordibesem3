@@ -49,12 +49,9 @@ sonarqube-check:
   image: gradle:8.2.0-jdk17-jammy
   script:
     - ./gradlew clean build sonarqube  # Run SonarQube analysis after tests
-  allow_failure: true
+  allow_failure: false
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == 'master'
     - if: $CI_COMMIT_BRANCH == 'main'
-    - if: $CI_COMMIT_BRANCH == 'develop'
 
 # SonarQube vulnerability report job
 sonarqube-vulnerability-report:

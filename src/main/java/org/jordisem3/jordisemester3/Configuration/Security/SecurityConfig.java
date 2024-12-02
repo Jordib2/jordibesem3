@@ -33,6 +33,7 @@ public class SecurityConfig {
                         .requestMatchers("/cinema-rooms/**").permitAll() // Open access to CinemaRooms// Message history is open
                         .requestMatchers("/assignments/**").permitAll()
                         .requestMatchers("/cinema-room-movie-assignments/**").permitAll()
+                        .requestMatchers("/tickets/**").permitAll()
                         .requestMatchers("/ws/**").permitAll() // Allow WebSocket connections
                         // Restricted endpoints
                         .requestMatchers("/notifications/**").hasRole("ADMIN") // Only "delete" or other message actions restricted
