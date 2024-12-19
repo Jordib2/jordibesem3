@@ -27,7 +27,7 @@ public class TicketServiceImpl implements TicketService {
             throw new IllegalArgumentException("User ID cannot be null or empty");
         }
         if (cinemaRoomMovieId == null) {
-            throw new IllegalArgumentException("Cinema Room Movie ID cannot be null");
+            throw new IllegalArgumentException("Cinema Room Movie ID cannot be null or empty");
         }
         if (movieId == null || movieId.isEmpty()) {
             throw new IllegalArgumentException("Movie ID cannot be null or empty");
