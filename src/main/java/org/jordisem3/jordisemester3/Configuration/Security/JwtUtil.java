@@ -15,16 +15,17 @@ public class JwtUtil {
     private final String SECRET_KEY = "E91E158E4C6656F68B1B5D1C316766DE98D2AD6EF3BFB44F78E9CFCDF5";
     private final long EXPIRATION_TIME = 1000 * 60 * 60 * 10; // 10 hours
 
-    public String generateToken(String username, Long studentId, String[] roles) {
+    public String generateToken(String username, Long userId, String[] roles) {
         return Jwts.builder()
                 .setSubject(username)
-                .claim("studentId", studentId)
+                .claim("id", userId) // Rename studentId to id
                 .claim("roles", List.of(roles))
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
                 .signWith(SignatureAlgorithm.HS256, SECRET_KEY)
                 .compact();
     }
+
 
     public Claims extractClaims(String token) {
         return Jwts.parser()

@@ -3,6 +3,9 @@ package org.jordisem3.jordisemester3.Controller;
 import org.jordisem3.jordisemester3.LogicLayer.Interfaces.MovieService;
 import org.jordisem3.jordisemester3.LogicLayer.Movie;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,8 +32,10 @@ public class MovieController {
     }
 
     @GetMapping
-    public List<Movie> getMovies() {
-        return (List<Movie>) movieService.getMovies();
+    public Page<Movie> getMovies(@RequestParam(defaultValue = "0") int page,
+                                 @RequestParam(defaultValue = "5") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return movieService.getMovies(pageable);
     }
 
     @GetMapping("/genre/{genre}")
@@ -52,6 +57,23 @@ public class MovieController {
             return ResponseEntity.noContent().build();
         } catch (Exception e) {
             System.err.println("Error deleting movie: " + e.getMessage()); // Log any exception
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+    @PutMapping("/{id}")
+
+    public ResponseEntity<Movie> updateMovie(@PathVariable String id, @Valid @RequestBody Movie updatedMovie) {
+        try {
+            Movie existingMovie = movieService.getMovieById(id);
+            if (existingMovie == null) {
+                return ResponseEntity.notFound().build();
+            }
+
+            // Update movie details
+            updatedMovie.setId(id);
+            Movie savedMovie = movieService.addMovie(updatedMovie); // Update logic in service
+            return ResponseEntity.ok(savedMovie);
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }

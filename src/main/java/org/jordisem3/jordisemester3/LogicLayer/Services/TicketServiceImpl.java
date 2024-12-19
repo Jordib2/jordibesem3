@@ -8,7 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.Month;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -63,16 +66,48 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public List<TicketDto> getUserTickets(String userId) {
-        return ticketRepository.findByUserId(Long.parseLong(userId)).stream()
+        Long userIdLong = Long.parseLong(userId);
+        List<TicketEntity> tickets = ticketRepository.findByUserId(userIdLong);
+        System.out.println("Retrieved Ticket Entities: " + tickets); // Debug
+
+        List<TicketDto> ticketDtos = tickets.stream()
                 .map(ticket -> new TicketDto(
                         ticket.getId(),
                         ticket.getUserId(),
                         ticket.getCinemaRoomMovieId(),
-                        ticket.getMovieId(), // Include movieId in the DTO mapping
+                        ticket.getMovieId(),
                         ticket.getSeatNumber(),
                         ticket.getPurchaseTime(),
                         ticket.getPrice()
                 ))
                 .collect(Collectors.toList());
+
+        System.out.println("Mapped Ticket DTOs: " + ticketDtos); // Debug
+        // Debug
+        return ticketDtos;
     }
+    public Double getTotalSalesInLastQuarter() {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime startDate = now.minusMonths(3);
+        return ticketRepository.getTotalSalesInPeriod(startDate, now);
+    }
+    @Override
+    public Map<String, Double> getMonthlySalesInLastQuarter() {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime startDate = now.minusMonths(3);
+
+        List<Object[]> results = ticketRepository.getMonthlySalesInPeriod(startDate, now);
+        Map<String, Double> salesData = new HashMap<>();
+
+        for (Object[] row : results) {
+            Integer month = (Integer) row[0];
+            Double totalSales = (Double) row[1];
+            salesData.put(Month.of(month).name(), totalSales);
+        }
+        return salesData;
+    }
+
+
+
+
 }

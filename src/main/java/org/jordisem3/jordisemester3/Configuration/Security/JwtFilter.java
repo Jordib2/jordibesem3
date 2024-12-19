@@ -16,6 +16,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
+import static org.aspectj.weaver.tools.cache.SimpleCacheFactory.path;
+
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 
@@ -25,7 +27,10 @@ public class JwtFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         return request.getServletPath().equals("/api/auth/login") ||
-                request.getServletPath().equals("/api/auth/register");
+                request.getServletPath().equals("/api/auth/register") ||
+                request.getServletPath().equals("/movies");
+
+
     }
 
     @Override

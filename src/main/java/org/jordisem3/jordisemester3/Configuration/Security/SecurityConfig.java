@@ -35,8 +35,9 @@ public class SecurityConfig {
                         .requestMatchers("/cinema-room-movie-assignments/**").permitAll()
                         .requestMatchers("/tickets/**").permitAll()
                         .requestMatchers("/ws/**").permitAll() // Allow WebSocket connections
-                        // Restricted endpoints
-                        .requestMatchers("/notifications/**").hasRole("ADMIN") // Only "delete" or other message actions restricted
+                        .requestMatchers("/notifications/history").permitAll()
+                        .requestMatchers("/notifications/**").hasRole("ADMIN")
+
                         .anyRequest().authenticated() // All other requests require authentication
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

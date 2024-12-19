@@ -6,6 +6,8 @@ import org.jordisem3.jordisemester3.DataLayer.repositories.Interface.MovieRepo;
 import org.jordisem3.jordisemester3.LogicLayer.Interfaces.MovieService;
 import org.jordisem3.jordisemester3.LogicLayer.Movie;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
@@ -27,7 +29,6 @@ public class MovieServiceImpl implements MovieService {
                         entity.getGenre(), entity.getImageUrl()))
                 .orElse(null);
     }
-
     @Override
     public List<Movie> getMovies() {
         return movieRepo.findAll().stream()
@@ -36,6 +37,15 @@ public class MovieServiceImpl implements MovieService {
                         String.valueOf(entity.getRuntime()), entity.getDirector(),
                         entity.getGenre(), entity.getImageUrl()))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public Page<Movie> getMovies(Pageable pageable) {
+        return movieRepo.findAll(pageable).map(entity ->
+                new Movie(entity.getId(), entity.getTitle(), entity.getYear(),
+                        new SimpleDateFormat("yyyy-MM-dd").format(entity.getReleaseDate()),
+                        String.valueOf(entity.getRuntime()), entity.getDirector(),
+                        entity.getGenre(), entity.getImageUrl()));
     }
 
     @Override

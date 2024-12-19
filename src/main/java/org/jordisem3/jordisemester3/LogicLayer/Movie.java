@@ -8,8 +8,10 @@ import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
+import lombok.Setter;
 
 public class Movie {
+    @Setter
     @NotBlank(message = "ID is required")
     private String id;
 
@@ -66,10 +68,12 @@ public class Movie {
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 
     public String getId() { return this.id; }
+
     public String getTitle() { return this.title; }
     public String getYear() { return this.year; }
     public Date getReleaseDate() { return this.releaseDate; }
     public int getRuntime() { return this.runtime; }
     public String getDirector() { return this.director; }
     public String getGenre() { return this.genre; }
+
 }
