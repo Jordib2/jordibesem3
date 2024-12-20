@@ -15,6 +15,8 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -185,4 +187,79 @@ class TicketServiceImplTest {
                 ticketService.bookTicket(userId, cinemaRoomMovieId, movieId, seatNumber, price));
         assertEquals("Seat already booked!", exception.getMessage());
     }
+    @Test
+    void getUserTickets_ValidUserId_ReturnsTicketList() {
+        // Arrange
+        String userId = "1";
+        TicketEntity ticketEntity = TicketEntity.builder()
+                .id(1L)
+                .userId(1L)
+                .cinemaRoomMovieId(100L)
+                .movieId("M123")
+                .seatNumber("A1")
+                .purchaseTime(LocalDateTime.now())
+                .price(10.0)
+                .build();
+        when(ticketRepo.findByUserId(1L)).thenReturn(List.of(ticketEntity));
+
+        // Act
+        List<TicketDto> result = ticketService.getUserTickets(userId);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        TicketDto ticketDto = result.get(0);
+        assertEquals(ticketEntity.getId(), ticketDto.getId());
+        assertEquals(ticketEntity.getUserId(), ticketDto.getUserId());
+        assertEquals(ticketEntity.getCinemaRoomMovieId(), ticketDto.getCinemaRoomMovieId());
+        assertEquals(ticketEntity.getMovieId(), ticketDto.getMovieId());
+        assertEquals(ticketEntity.getSeatNumber(), ticketDto.getSeatNumber());
+        assertEquals(ticketEntity.getPrice(), ticketDto.getPrice(), 0.01);
+    }
+    @Test
+    void getTotalSalesInLastQuarter_ValidPeriod_ReturnsTotalSales() {
+        // Arrange
+        LocalDateTime startDate = LocalDateTime.now().minusMonths(3);
+        LocalDateTime endDate = LocalDateTime.now();
+        Double expectedSales = 150.0;
+        when(ticketRepo.getTotalSalesInPeriod(startDate, endDate)).thenReturn(expectedSales);
+
+        // Act
+        Double result = ticketService.getTotalSalesInLastQuarter();
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(expectedSales, result, 0.01);
+    }
+
+    @Test
+    void bookTicket_MissingFields_ThrowsException() {
+        // Test with null movieId
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+                ticketService.bookTicket("1", 100L, null, "A1", 10.0));
+        assertEquals("Movie ID cannot be null or empty", exception.getMessage());
+
+        // Test with negative price
+        exception = assertThrows(IllegalArgumentException.class, () ->
+                ticketService.bookTicket("1", 100L, "M123", "A1", -1.0));
+        assertEquals("Price must be greater than zero", exception.getMessage());
+    }
+    @Test
+    void bookTicket_ExistingTicket_ThrowsException() {
+        // Arrange
+        String userId = "1";
+        Long cinemaRoomMovieId = 100L;
+        String movieId = "M123";
+        String seatNumber = "A1";
+        double price = 10.0;
+
+        // Simulate that the ticket already exists
+        when(ticketRepo.existsByCinemaRoomMovieIdAndSeatNumber(cinemaRoomMovieId, seatNumber)).thenReturn(true);
+
+        // Act & Assert
+        RuntimeException exception = assertThrows(RuntimeException.class, () ->
+                ticketService.bookTicket(userId, cinemaRoomMovieId, movieId, seatNumber, price));
+        assertEquals("Seat already booked!", exception.getMessage());
+    }
+
 }
