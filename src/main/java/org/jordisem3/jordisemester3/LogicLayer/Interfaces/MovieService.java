@@ -17,5 +17,5 @@ public interface MovieService {
 
     Movie addMovie(Movie movie);
 
-    void deleteMovie(String id);
+//    void deleteMovie(String id);
 }

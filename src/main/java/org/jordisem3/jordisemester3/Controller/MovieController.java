@@ -49,17 +49,17 @@ public class MovieController {
         return ResponseEntity.status(HttpStatus.CREATED).body(addedMovie);
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteMovie(@PathVariable String id) {
-        try {
-            System.out.println("Deleting movie with ID: " + id); // Log the movie ID
-            movieService.deleteMovie(id);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            System.err.println("Error deleting movie: " + e.getMessage()); // Log any exception
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }
+//    @DeleteMapping("/{id}")
+//    public ResponseEntity<Void> deleteMovie(@PathVariable String id) {
+//        try {
+//            System.out.println("Deleting movie with ID: " + id); // Log the movie ID
+//            movieService.deleteMovie(id);
+//            return ResponseEntity.noContent().build();
+//        } catch (Exception e) {
+//            System.err.println("Error deleting movie: " + e.getMessage()); // Log any exception
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+//        }
+//    }
     @PutMapping("/{id}")
 
     public ResponseEntity<Movie> updateMovie(@PathVariable String id, @Valid @RequestBody Movie updatedMovie) {

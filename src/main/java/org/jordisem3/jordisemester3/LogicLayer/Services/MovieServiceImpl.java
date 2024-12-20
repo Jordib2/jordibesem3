@@ -73,12 +73,12 @@ public class MovieServiceImpl implements MovieService {
         movieRepo.save(entity);
         return movie;
     }
-    @Override
-    public void deleteMovie(String id) {
-        movieRepo.findById(id).ifPresentOrElse(
-                movieRepo::delete,
-                () -> { throw new IllegalArgumentException("Movie with ID " + id + " not found."); }
-        );
-    }
+//    @Override
+//    public void deleteMovie(String id) {
+//        movieRepo.findById(id).ifPresentOrElse(
+//                movieRepo::delete,
+//                () -> { throw new IllegalArgumentException("Movie with ID " + id + " not found."); }
+//        );
+//    }
 
 }
