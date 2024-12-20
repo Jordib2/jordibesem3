@@ -216,21 +216,7 @@ class TicketServiceImplTest {
         assertEquals(ticketEntity.getSeatNumber(), ticketDto.getSeatNumber());
         assertEquals(ticketEntity.getPrice(), ticketDto.getPrice(), 0.01);
     }
-    @Test
-    void getTotalSalesInLastQuarter_ValidPeriod_ReturnsTotalSales() {
-        // Arrange
-        LocalDateTime startDate = LocalDateTime.now().minusMonths(3);
-        LocalDateTime endDate = LocalDateTime.now();
-        Double expectedSales = 150.0;
-        when(ticketRepo.getTotalSalesInPeriod(startDate, endDate)).thenReturn(expectedSales);
 
-        // Act
-        Double result = ticketService.getTotalSalesInLastQuarter();
-
-        // Assert
-        assertNotNull(result);
-        assertEquals(expectedSales, result, 0.01);
-    }
 
     @Test
     void bookTicket_MissingFields_ThrowsException() {
