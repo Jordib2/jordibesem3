@@ -14,6 +14,14 @@ stages:
   - docker-build
 
 
+# Test job
+test:
+  stage: test
+  image: gradle:8.2.0-jdk17-jammy
+  script:
+    # Generate the JaCoCo coverage report
+    - ./gradlew jacocoTestReport
+
 # SonarQube analysis job
 sonarqube-check:
   stage: sonarqube-check
@@ -37,7 +45,6 @@ sonarqube-vulnerability-report:
     expire_in: 1 day
     reports:
       sast: gl-sast-sonar-report.json
-
 # Docker Build job
 docker-build:
   stage: docker-build
