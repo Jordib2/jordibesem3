@@ -114,7 +114,7 @@ class TicketServiceImplTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
                 ticketService.bookTicket(userId, null, movieId, seatNumber, price));
-        assertEquals("Cinema Room Movie ID cannot be null", exception.getMessage());
+        assertEquals("Cinema Room Movie ID cannot be null or empty", exception.getMessage());
     }
 
     // NOT HAPPY FLOW: Null Movie ID

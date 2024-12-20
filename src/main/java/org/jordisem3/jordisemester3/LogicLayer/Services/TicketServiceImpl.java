@@ -5,6 +5,8 @@ import org.jordisem3.jordisemester3.DataLayer.TicketRepository;
 import org.jordisem3.jordisemester3.Dtos.TicketDto;
 import org.jordisem3.jordisemester3.LogicLayer.Interfaces.TicketService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -66,11 +68,11 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public List<TicketDto> getUserTickets(String userId) {
+
         Long userIdLong = Long.parseLong(userId);
         List<TicketEntity> tickets = ticketRepository.findByUserId(userIdLong);
-        System.out.println("Retrieved Ticket Entities: " + tickets); // Debug
 
-        List<TicketDto> ticketDtos = tickets.stream()
+        return tickets.stream()
                 .map(ticket -> new TicketDto(
                         ticket.getId(),
                         ticket.getUserId(),
@@ -81,11 +83,8 @@ public class TicketServiceImpl implements TicketService {
                         ticket.getPrice()
                 ))
                 .collect(Collectors.toList());
-
-        System.out.println("Mapped Ticket DTOs: " + ticketDtos); // Debug
-        // Debug
-        return ticketDtos;
     }
+
     public Double getTotalSalesInLastQuarter() {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime startDate = now.minusMonths(3);
