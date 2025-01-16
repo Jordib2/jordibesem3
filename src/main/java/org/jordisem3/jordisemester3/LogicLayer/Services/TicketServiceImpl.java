@@ -68,7 +68,6 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public List<TicketDto> getUserTickets(String userId) {
-
         Long userIdLong = Long.parseLong(userId);
         List<TicketEntity> tickets = ticketRepository.findByUserId(userIdLong);
 

@@ -37,7 +37,8 @@ public class SecurityConfig {
                         .requestMatchers("/ws/**").permitAll() // Allow WebSocket connections
                         .requestMatchers("/notifications/history").permitAll()
                         .requestMatchers("/notifications/**").hasRole("ADMIN")
-
+                        .requestMatchers("/cinema-room-movie-assignments/bulk-assign").permitAll()
+                        .requestMatchers("/edit-movie/_cilxjb6zp").permitAll()
                         .anyRequest().authenticated() // All other requests require authentication
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

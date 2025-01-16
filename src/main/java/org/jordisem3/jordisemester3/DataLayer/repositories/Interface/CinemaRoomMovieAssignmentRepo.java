@@ -7,6 +7,7 @@ import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 public interface CinemaRoomMovieAssignmentRepo {
     boolean existsByCinemaRoomAndMovieAndAssignmentDateAndBeginTime(
@@ -14,6 +15,8 @@ public interface CinemaRoomMovieAssignmentRepo {
             MovieEntity movie,
             LocalDate assignmentDate,
             LocalTime beginTime);
-
+    List<CinemaRoomMovieAssignmentEntity> findByCinemaRoomAndAssignmentDate(
+            CinemaRoomEntity cinemaRoom,
+            LocalDate assignmentDate);
     CinemaRoomMovieAssignmentEntity save(CinemaRoomMovieAssignmentEntity assignmentEntity);
 }

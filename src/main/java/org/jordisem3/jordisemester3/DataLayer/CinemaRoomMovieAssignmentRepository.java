@@ -8,6 +8,8 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
+
 @Repository
 public interface CinemaRoomMovieAssignmentRepository extends JpaRepository<CinemaRoomMovieAssignmentEntity, Long> {
 
@@ -17,4 +19,7 @@ public interface CinemaRoomMovieAssignmentRepository extends JpaRepository<Cinem
             MovieEntity movie,
             LocalDate assignmentDate,
             LocalTime beginTime);
+    List<CinemaRoomMovieAssignmentEntity> findByCinemaRoomAndAssignmentDate(
+            CinemaRoomEntity cinemaRoom,
+            LocalDate assignmentDate);
 }

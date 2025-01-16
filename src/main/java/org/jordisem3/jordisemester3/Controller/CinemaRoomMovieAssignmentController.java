@@ -7,6 +7,7 @@ import org.jordisem3.jordisemester3.DataLayer.entity.CinemaRoomEntity;
 import org.jordisem3.jordisemester3.DataLayer.entity.CinemaRoomMovieAssignmentEntity;
 import org.jordisem3.jordisemester3.DataLayer.entity.MovieEntity;
 import org.jordisem3.jordisemester3.Dtos.AssignMovieRequest;
+import org.jordisem3.jordisemester3.Dtos.BulkAssignMovieRequest;
 import org.jordisem3.jordisemester3.Dtos.CreateCinemaRoomRequest;
 import org.jordisem3.jordisemester3.LogicLayer.Services.CinemaRoomMovieAssignmentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,9 +82,16 @@ public class CinemaRoomMovieAssignmentController {
         MovieEntity movie = movieRepository.findById(request.getMovieId())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid movie ID"));
 
-        // Check for existing assignments at the specified time
-        if (service.isMovieAssignedToCinemaRoom(cinemaRoom, movie, request.getDate(), request.getTime())) {
-            return ResponseEntity.badRequest().body("Movie is already assigned to this room at the given time.");
+        // Check if the room is available
+        boolean canAssign = service.canAssignMovieToCinemaRoom(
+                cinemaRoom,
+                request.getDate(),
+                request.getTime(),
+                movie.getRuntime());
+
+        if (!canAssign) {
+            return ResponseEntity.badRequest()
+                    .body("Cannot assign movie to this room at the given time. Room is not available.");
         }
 
         // Create a new assignment entity
@@ -133,4 +141,35 @@ public class CinemaRoomMovieAssignmentController {
                     .body("Error deleting assignment: " + e.getMessage());
         }
     }
+    @PostMapping("/bulk-assign")
+    public ResponseEntity<String> bulkAssignMovie(@RequestBody BulkAssignMovieRequest request) {
+        CinemaRoomEntity cinemaRoom = cinemaRoomRepository.findById(request.getCinemaRoomId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid cinema room ID"));
+
+        MovieEntity movie = movieRepository.findById(request.getMovieId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid movie ID"));
+
+        LocalDate currentDate = request.getStartDate();
+        while (!currentDate.isAfter(request.getEndDate())) {
+            if (request.getDaysOfWeek().contains(currentDate.getDayOfWeek().name())) {
+                boolean canAssign = service.canAssignMovieToCinemaRoom(
+                        cinemaRoom, currentDate, request.getTime(), movie.getRuntime());
+
+                if (canAssign) {
+                    CinemaRoomMovieAssignmentEntity assignment = CinemaRoomMovieAssignmentEntity.builder()
+                            .cinemaRoom(cinemaRoom)
+                            .movie(movie)
+                            .assignmentDate(currentDate)
+                            .beginTime(request.getTime())
+                            .build();
+
+                    cinemaRoomMovieAssignmentRepository.save(assignment);
+                }
+            }
+            currentDate = currentDate.plusDays(1);
+        }
+
+        return ResponseEntity.ok("Bulk assignment completed.");
+    }
+
 }

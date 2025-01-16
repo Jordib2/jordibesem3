@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 @Repository
 public class CinemaRoomMovieAssignmentRepoImpl implements CinemaRoomMovieAssignmentRepo {
@@ -30,6 +31,12 @@ public class CinemaRoomMovieAssignmentRepoImpl implements CinemaRoomMovieAssignm
             LocalTime beginTime) {
         return jpaRepository.existsByCinemaRoomAndMovieAndAssignmentDateAndBeginTime(
                 cinemaRoom, movie, assignmentDate, beginTime);
+    }
+
+    @Override
+    public List<CinemaRoomMovieAssignmentEntity> findByCinemaRoomAndAssignmentDate(
+            CinemaRoomEntity cinemaRoom, LocalDate assignmentDate) {
+        return jpaRepository.findByCinemaRoomAndAssignmentDate(cinemaRoom, assignmentDate);
     }
 
     @Override

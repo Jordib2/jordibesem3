@@ -28,6 +28,7 @@ public class JwtFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         return request.getServletPath().equals("/api/auth/login") ||
                 request.getServletPath().equals("/api/auth/register") ||
+                request.getServletPath().equals("/edit-movie/_cilxjb6zp") ||
                 request.getServletPath().equals("/movies");
 
 
