@@ -1,4 +1,4 @@
-package org.jordisem3.jordisemester3;
+package org.jordisem3.jordisemester3.Unit;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,4 +1,4 @@
-package org.jordisem3.jordisemester3;
+package org.jordisem3.jordisemester3.Unit;
 
 import org.jordisem3.jordisemester3.DataLayer.entity.CinemaRoomEntity;
 import org.jordisem3.jordisemester3.DataLayer.entity.CinemaRoomMovieAssignmentEntity;

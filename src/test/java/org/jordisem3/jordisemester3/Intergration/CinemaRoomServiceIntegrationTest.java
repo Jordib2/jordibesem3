@@ -1,4 +1,4 @@
-package org.jordisem3.jordisemester3;
+package org.jordisem3.jordisemester3.Intergration;
 import org.jordisem3.jordisemester3.DataLayer.repositories.Interface.CinemaRoomRepo;
 import org.jordisem3.jordisemester3.LogicLayer.CinemaRoom;
 import org.jordisem3.jordisemester3.LogicLayer.Services.CinemaRoomServiceImp;

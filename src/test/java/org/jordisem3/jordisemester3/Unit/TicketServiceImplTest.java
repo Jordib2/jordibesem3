@@ -1,9 +1,8 @@
-package org.jordisem3.jordisemester3;
+package org.jordisem3.jordisemester3.Unit;
 
 
 import org.jordisem3.jordisemester3.DataLayer.TicketRepository;
 import org.jordisem3.jordisemester3.DataLayer.entity.TicketEntity;
-import org.jordisem3.jordisemester3.DataLayer.repositories.Interface.TicketRepo;
 import org.jordisem3.jordisemester3.Dtos.TicketDto;
 import org.jordisem3.jordisemester3.LogicLayer.Services.TicketServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +15,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

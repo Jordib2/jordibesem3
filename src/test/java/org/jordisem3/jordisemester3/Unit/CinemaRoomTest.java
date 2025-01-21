@@ -1,4 +1,4 @@
-package org.jordisem3.jordisemester3;
+package org.jordisem3.jordisemester3.Unit;
 
 import org.jordisem3.jordisemester3.LogicLayer.CinemaRoom;
 import org.junit.jupiter.api.Test;
